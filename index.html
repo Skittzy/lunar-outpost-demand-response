@@ -30,8 +30,18 @@
     h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
     section { border-top: 1px solid #cbd5cd; margin-top: 2rem; padding-top: 1.5rem; }
     p { margin: 0.5rem 0 1rem; }
-    a { color: #18594e; text-underline-offset: 0.18em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .report-link {
+      display: inline-block;
+      margin-top: 0.25rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.35rem;
+      background: #18594e;
+      color: #fff;
+      font-weight: 600;
+      text-underline-offset: 0.18em;
+    }
+    .report-link:hover { background: #12473e; }
+    .report-link:focus-visible { outline: 2px solid #18594e; outline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -40,16 +50,19 @@
       <p class="context">Phase 1 · Parallel and Distributed Processing</p>
       <h1>Distributed Demand Response for a Simulated Lunar Outpost</h1>
       <p class="context">Matej Krsteski · FINKI, UKIM</p>
-      <p>A rover charger can pause during a power shortage only if the rover can still receive its required charge before departure. I studied how a lunar outpost could coordinate decisions like this while keeping the habitat powered.</p>
-      <p><a href="phase-1-report.pdf">Read the Phase 1 report (PDF)</a></p>
+      <p><a class="report-link" href="phase-1-report.pdf">Read the Phase 1 report (PDF)</a></p>
     </header>
     <section>
-      <h2>Phase 1 research</h2>
-      <p>I reviewed how distributed demand-response systems decide which devices can reduce power and how they verify the reduction. In my proposed simulation, workers check their devices’ operating limits and report possible reductions to a coordinator. The simulation would track device power draw separately from the messages the coordinator receives.</p>
+      <h2>The problem</h2>
+      <p>When power runs short at a lunar outpost, the habitat still needs electricity. A rover charger can pause, provided it has enough time to finish charging before departure. To find out how a coordinator could handle these decisions, I reviewed how distributed demand-response systems choose which devices to adjust and verify that demand fell.</p>
     </section>
     <section>
-      <h2>Planned evaluation</h2>
-      <p>I plan to vary the worker count and compare timely, delayed, and missing replies. For each case, I will measure how long device selection takes, how much power the selected devices actually cut, and whether rover charging and deferred science tasks meet their deadlines.</p>
+      <h2>Proposed simulation</h2>
+      <p>Each worker process would check the operating limits of a group of devices and tell the coordinator how much power they can cut. A late offer can leave the coordinator with fewer devices to choose from. If a selected device’s acknowledgment goes missing, the coordinator may be unsure whether the device acted on the request. The simulation would record device power draw separately from the messages to measure how much demand fell.</p>
+    </section>
+    <section>
+      <h2>Evaluation plan</h2>
+      <p>For each worker count, I plan to compare timely, delayed, and missing replies using the same devices, operating limits, and selection rule. I’ll time device selection and compare the selected devices’ power draw with their original schedule. The simulation will also record whether rovers receive their required charge and whether deferred science tasks finish on time.</p>
     </section>
   </main>
 </body>
