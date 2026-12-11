@@ -1,6 +1,6 @@
 # Distributed Demand Response for a Simulated Lunar Outpost
 
-**Matej Krsteski · Phase 1 · Parallel and Distributed Processing · FINKI, UKIM**
+**Matej Krsteski · Phase 1 · Parallel and Distributed Processing · FINKI, Ss. Cyril and Methodius University in Skopje**
 
 [Read the Phase 1 report (PDF)](phase-1-report.pdf)
 
