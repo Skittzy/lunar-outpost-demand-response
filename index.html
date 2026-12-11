@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A FINKI course project on how a simulated lunar outpost could reduce power demand during shortages while keeping the habitat powered and meeting equipment deadlines.">
+  <title>Distributed Demand Response for a Simulated Lunar Outpost</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f7f8f4;
+      color: #182322;
+      font-family: system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    body { margin: 0; }
+    main {
+      max-width: 43rem;
+      margin: auto;
+      padding: clamp(2.5rem, 8vw, 6rem) 1.25rem;
+    }
+    .context { color: #435955; }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.75rem);
+      line-height: 1.08;
+      font-weight: 400;
+      margin: 0.5rem 0 1rem;
+    }
+    h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    section { border-top: 1px solid #cbd5cd; margin-top: 2rem; padding-top: 1.5rem; }
+    p { margin: 0.5rem 0 1rem; }
+    a { color: #18594e; text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">Phase 1 · Parallel and Distributed Processing</p>
+      <h1>Distributed Demand Response for a Simulated Lunar Outpost</h1>
+      <p class="context">Matej Krsteski · FINKI, UKIM</p>
+      <p>A rover charger can pause during a power shortage only if the rover can still receive its required charge before departure. I studied how a lunar outpost could coordinate decisions like this while keeping the habitat powered.</p>
+      <p><a href="phase-1-report.pdf">Read the Phase 1 report (PDF)</a></p>
+    </header>
+    <section>
+      <h2>Phase 1 research</h2>
+      <p>I reviewed how distributed demand-response systems decide which devices can reduce power and how they verify the reduction. In my proposed simulation, workers check their devices’ operating limits and report possible reductions to a coordinator. The simulation would track device power draw separately from the messages the coordinator receives.</p>
+    </section>
+    <section>
+      <h2>Planned evaluation</h2>
+      <p>I plan to vary the worker count and compare timely, delayed, and missing replies. For each case, I will measure how long device selection takes, how much power the selected devices actually cut, and whether rover charging and deferred science tasks meet their deadlines.</p>
+    </section>
+  </main>
+</body>
+</html>
